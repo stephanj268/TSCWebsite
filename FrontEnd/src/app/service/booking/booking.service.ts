@@ -20,7 +20,7 @@ export class BookingService {
             'Content-Type': 'application/json'
         });
         
-        return this.http.post(`${URL}:${PORT}/booking/taxi`, data, {headers: httpheader})
+        return this.http.post(`${URL}/booking/taxi`, data, {headers: httpheader})
     };
 
     createTourBooking(data: any){
@@ -28,7 +28,7 @@ export class BookingService {
             'Content-Type': 'application/json'
         });
         
-        return this.http.post(`${URL}:${PORT}/booking/tour`, data, {headers: httpheader})
+        return this.http.post(`${URL}/booking/tour`, data, {headers: httpheader})
     };
 
 
