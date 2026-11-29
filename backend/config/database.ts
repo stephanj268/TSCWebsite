@@ -1,6 +1,3 @@
-//Local
-//export const database = 'mongodb://localhost:27017/SpaceShipTaxi'
+import 'dotenv/config';
 
-
-// Cloud
-export const database = 'mongodb+srv://spaceshiptaxi:spaceshiptaxi@cluster0.78xuinh.mongodb.net/'
+export const database = process.env.MONGODB_URI!;
