@@ -1,6 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
 
-import emailjs, { EmailJSResponseStatus } from '@emailjs/browser';
 import { BookingService } from '../../service/booking/booking.service';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 
@@ -151,62 +150,12 @@ export class TourBookingComponent implements OnInit {
     }
 
 
-    this.bookingservice.createTourBooking(build).subscribe((data) => {
-
-      const emailTemplate = {
-        to_email: build.email,        // ← recipient (set {{to_email}} in EmailJS "To" field)
-        first_name: build.firstname,       // ← "Hi {{first_name}},"  (use whatever field has their name)
-        last_name: build.lastname,
-        type: build.serviceType,       // ← was "Service:", now must be "type"
-        service_type: build.tourType,
-        duration: `${this.tour[0].duration} hours`,
-        date: build.startDate,              // ← was "Date:"
-        time: build.startDate,              // ← was "Time:"
-        persons: build.maxPersons,    // ← was "Persons:"
-        phone: build.phonenumber,     // ← was "Phone:"
-        email: build.email,           // ← "{{email}}" in template body
-        company_email: 'spaceship1268@gmail.com', // ← footer
-        company_name: 'Space Ship Taxi & Tours', // ← footer
-      };
-
-      console.log({ ...emailTemplate });
-
-
-
-      // Send Email To Client
-      emailjs.send("website-2681", "template_pufnta4", { ...emailTemplate }, { publicKey: "_mHNnjfPFb_JcLfoY" })
-        .then(() => {
-
-          console.log("sent!")
-        }, (error) => {
-          console.log(error);
-        });
-
-
-        // send Email To Driver
-      emailjs.send("website-2681", "template_w62rr9i", { ...emailTemplate }, { publicKey: "_mHNnjfPFb_JcLfoY" })
-        .then(() => {
-
-          console.log("sent!")
-        }, (error) => {
-          console.log(error);
-        });
-
-
-
-
+        this.bookingservice.createTourBooking(build).subscribe((data) => {
       this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Booking Sent!' });
-
-
     }, (error) => {
       console.log(error)
       this.messageService.add({ severity: 'error', summary: 'Error', detail: `${error.error}` });
     });
-
-
-
-
-  };
 
   // Events
 
