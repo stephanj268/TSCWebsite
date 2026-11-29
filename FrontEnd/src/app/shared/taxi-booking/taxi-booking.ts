@@ -1,6 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
 
-import emailjs, { type EmailJSResponseStatus } from '@emailjs/browser';
 import { BookingService } from '../../service/booking/booking.service';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 
@@ -153,44 +152,7 @@ export class TaxiBookingComponent implements OnInit {
     }
 
 
-    this.bookingservice.createTaxiBooking(build).subscribe((data) => {
-
-      const emailTemplate = {
-        to_email: build.email,        // ← recipient (set {{to_email}} in EmailJS "To" field)
-        first_name: build.firstname,       // ← "Hi {{first_name}},"  (use whatever field has their name)  
-        last_name: build.lastname,   
-        type: build.serviceType,
-        service_type: build.taxiType,
-        duration: `-`,  
-        date: build.startDate,              // ← was "Date:"
-        time: build.startDate,              // ← was "Time:"
-        persons: build.maxPersons,    // ← was "Persons:"
-        phone: build.phonenumber,     // ← was "Phone:"
-        email: build.email,           // ← "{{email}}" in template body
-        company_email: 'spaceship1268@gmail.com', // ← footer
-        company_name: 'Space Ship Taxi & Tours', // ← footer
-      };
-
-
-      // Send Email
-      emailjs.send("website-2681", "template_pufnta4", { ...emailTemplate }, { publicKey: "_mHNnjfPFb_JcLfoY" })
-        .then(() => {
-
-          console.log("sent!")
-        }, (error) => {
-          console.log(error);
-        });
-
-      
-        // send Email To Driver
-      emailjs.send("website-2681", "template_w62rr9i", { ...emailTemplate }, { publicKey: "_mHNnjfPFb_JcLfoY" })
-        .then(() => {
-
-          console.log("sent!")
-        }, (error) => {
-          console.log(error);
-        });
-
+       this.bookingservice.createTaxiBooking(build).subscribe((data) => {
       this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Booking Sent!' });
     }, (error) => {
       console.log(error)
@@ -198,7 +160,7 @@ export class TaxiBookingComponent implements OnInit {
     });
 
   };
-
+  
   // Events
 
   onChange(result: Date): void {
