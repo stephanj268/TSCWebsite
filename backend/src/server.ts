@@ -12,7 +12,7 @@ const PORT = process.env.PORT || 3000;
 mongoose.connect(database);
 
 mongoose.connection.on('connected', () => {
-    console.log('[SERVER] CONNECTION TO ' + database + '🚀 ESTABLISHED');
+     console.log('[SERVER] Database connection established');
 });
 
 app.use(cors());
