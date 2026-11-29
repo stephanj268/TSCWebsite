@@ -44,19 +44,7 @@ export async function createTaxiBooking(req: Request, res: Response) {
         res.json(newBooking);
 
 
-        // await transporter.sendMail({
-        //     from: 'booking.email',
-        //     to: 'admin@gmail.com',
-        //     subject: 'New Tour Booking',
-        //     text: 'New Booking',
-
-        //     Date: ${ booking.date }
-        //     Name: ${ booking.name }
-        //     Email: ${ booking.email }
-        //     Tour: ${ booking.tour }
-        //     Pickup: ${ booking.pickup }
-        //     Phone: ${ booking.phone }
-        // });
+        sendBookingEmails(newBooking, 'Taxi', newBooking.taxiType).catch(console.log);
 
     } catch (err) {
         res.status(400).json({ message: `Error Creating Booking: ${err}` });
@@ -135,19 +123,7 @@ export async function createTourBooking(req: Request, res: Response) {
         res.json(newBooking);
 
 
-        // await transporter.sendMail({
-        //     from: 'booking.email',
-        //     to: 'admin@gmail.com',
-        //     subject: 'New Tour Booking',
-        //     text: 'New Booking',
-
-        //     Date: ${ booking.date }
-        //     Name: ${ booking.name }
-        //     Email: ${ booking.email }
-        //     Tour: ${ booking.tour }
-        //     Pickup: ${ booking.pickup }
-        //     Phone: ${ booking.phone }
-        // });
+        sendBookingEmails(newBooking, 'Tour', newBooking.tourType).catch(console.log);
 
     } catch (err) {
         res.status(400).json({ message: `Error Creating Booking: ${err}` });
