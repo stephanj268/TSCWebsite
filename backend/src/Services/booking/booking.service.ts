@@ -2,6 +2,7 @@ import express, { type Request, type Response } from 'express';
 import { BookingModule as TaxiBooking } from '../../Modules/booking/taxiModule.ts';
 import { BookingModule as TourBooking } from '../../Modules/booking/tourModule.ts';
 import type { IBooking } from './booking.model.ts';
+import { sendBookingEmails } from '../email/email.service.ts';
 
 
 export async function getAllBookings(req: Request, res: Response) {
