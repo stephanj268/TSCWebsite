@@ -4,11 +4,6 @@ import { createTourBooking, getTourBooking, updateTourBooking, deleteTourBooking
 
 const router = express.Router();
 
-// get all taxi
-router.get('/taxi', (req: Request, res: Response) => {
-    getAllBookings(req, res);
-});
-
 // create taxi
 router.post('/taxi', (req: Request, res: Response) => {
     createTaxiBooking(req, res);
