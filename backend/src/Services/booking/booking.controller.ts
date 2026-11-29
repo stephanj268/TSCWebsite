@@ -45,10 +45,6 @@ router.delete('taxi/:id', (req: Request, res: Response) => {
 //////////////////////////////////////////////////////////////////////
 
 
-// get all tour
-router.get('/tour', (req: Request, res: Response) => {
-    getTourBooking(req, res);
-});
 
 // create tour
 router.post('/tour', (req: Request, res: Response) => {
