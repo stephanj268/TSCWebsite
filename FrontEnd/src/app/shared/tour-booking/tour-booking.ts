@@ -20,7 +20,7 @@ import { validateEmail } from '../../../environment';
 
 import { InputTextModule } from 'primeng/inputtext';
 import { ITours, TourService } from '../../service/tour/tours.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { NavigationComponent } from '../../shared/navigation/navigation';
 
@@ -53,6 +53,8 @@ export class TourBookingComponent implements OnInit {
   browserId: any;
 
   private messageService = inject(MessageService);
+  private router = inject(Router);
+  private sending = false;
 
   firstname: string = '';
   lastname: string = '';
@@ -150,12 +152,20 @@ export class TourBookingComponent implements OnInit {
     }
 
 
-        this.bookingservice.createTourBooking(build).subscribe((data) => {
+    if (this.sending) {
+      return;
+    }
+    this.sending = true;
+
+    this.bookingservice.createTourBooking(build).subscribe((data) => {
       this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Booking Sent!' });
+      setTimeout(() => this.router.navigateByUrl('/home'), 3000);
     }, (error) => {
+      this.sending = false;
       console.log(error)
-      this.messageService.add({ severity: 'error', summary: 'Error', detail: `${error.error}` });
+      this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Booking not sent. Please try again.' });
     });
+
   };
 
   // Events
