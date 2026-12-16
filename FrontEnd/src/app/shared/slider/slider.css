@@ -1,11 +1,11 @@
 nz-carousel {
   width: 100%;
-  height: 600px;
+  height: 460px;
 }
 
 [nz-carousel-content] {
   width: 100%;
-  height: 500px;
+  height: 460px;
   overflow: hidden;
   position: relative;
 }
@@ -105,6 +105,10 @@ nz-carousel {
 }
 
 @media (max-width: 600px) {
+  .slide-content {
+    padding-top: 72px;
+  }
+
   nz-carousel {
     height: 300px;
   }
