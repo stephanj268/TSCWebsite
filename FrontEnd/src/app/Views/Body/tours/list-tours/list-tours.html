@@ -2,37 +2,46 @@
     <app-slider></app-slider>
 </div>
 
+<section class="tours">
 
-
-
-<div class="container">
-
-    <div>
-        <label class="text-tag">Our Services</label>
-
+    <header class="tours-header">
+        <span class="text-tag">Our Services</span>
         <h1>What we offer</h1>
+        <p class="tours-intro">Pick a tour below, or tell us your own plan and we'll build it around you.</p>
+    </header>
 
-    </div>
+    <div class="grid">
 
-    <div class="section">
+        @for(tours of tour; track tours._id; let i = $index){
+        <a class="card" [style.--i]="i" routerLink="../view/{{tours._id}}">
 
-        @for(tours of tour; track tours; let i = $index){
-        <div class="card" [class.reverse]="i % 2 !== 0">
-
-            <img class="img" [src]="tours.img" alt="">
-
-            <div style="width: 58%;">
-                <label class="bubble">{{tours.slogo}}</label>
-                <h1>{{tours.name}}</h1>
-                <h3 style="margin-bottom: 20px;"> {{tours.miniDesc}}</h3>
-
-                <button class="button see-more-button" routerLink="../view/{{tours._id}}">Explore</button>
+            <div class="card-media">
+                <img class="img" [src]="tours.img" [alt]="tours.name" loading="lazy">
             </div>
 
-        </div>
+            <div class="card-body">
+                <span class="bubble">{{tours.slogo}}</span>
+                <h2>{{tours.name}}</h2>
+                <p class="card-desc">{{tours.miniDesc}}</p>
 
+                <div class="card-footer">
+                    <span class="duration">
+                        @if (tours.duration > 1) {
+                        {{tours.duration}} hrs
+                        } @else if (tours.duration == 1) {
+                        1 hr
+                        } @else {
+                        Flexible
+                        }
+                    </span>
+
+                    <span class="explore">Explore <span aria-hidden="true">&rarr;</span></span>
+                </div>
+            </div>
+
+        </a>
         }
 
     </div>
 
-</div>
+</section>
