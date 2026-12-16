@@ -59,7 +59,7 @@
 .section {
     display: flex;
     flex-direction: row;
-    align-items: baseline;
+    align-items: center;
 
 }
 
@@ -98,6 +98,14 @@
     left: 30px;
     z-index: 3;
     color: white
+}
+
+.nav-logo {
+    height: 48px;
+    width: auto;
+    align-self: center;
+    cursor: pointer;
+    display: block;
 }
 
 .nav-label {
