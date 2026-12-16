@@ -7,11 +7,11 @@
 .tours {
     max-width: 1240px;
     margin: 0 auto;
-    padding: 56px clamp(16px, 4vw, 48px) 0;
+    padding: 40px clamp(16px, 3vw, 40px) 0;
 }
 
 .tours-header {
-    margin-bottom: 36px;
+    margin-bottom: 28px;
 }
 
 .text-tag {
@@ -30,7 +30,7 @@
 .tours-header h1 {
     margin: 0 0 10px;
 
-    font-size: clamp(30px, 4.5vw, 46px);
+    font-size: clamp(26px, 3.4vw, 40px);
     line-height: 1.1;
     color: #0b2347;
 }
@@ -48,11 +48,11 @@
 .grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 22px;
 }
 
 /* Tablet: 2 columns, an odd last card stretches across */
-@media (min-width: 640px) {
+@media (min-width: 520px) {
     .grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -67,7 +67,7 @@
 }
 
 /* Desktop: 3 columns, and the last row stretches to fill the width */
-@media (min-width: 1000px) {
+@media (min-width: 900px) {
     .grid {
         grid-template-columns: repeat(6, 1fr);
     }
@@ -141,7 +141,8 @@
 
 .card-media {
     position: relative;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
+    max-height: 260px;
     overflow: hidden;
     background: rgb(214, 224, 238);
 }
@@ -179,7 +180,7 @@
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 22px 22px 20px;
+    padding: 18px 20px 16px;
 }
 
 .card-body h2 {
